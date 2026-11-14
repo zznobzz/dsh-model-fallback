@@ -1,0 +1,23 @@
+# Shipped defaults: every field the plugin reads, with placeholder routes.
+# The routes are intentionally examples, not any real deployment. Set yours on
+# the plugin's own configuration page (Plugins → Model failover → Configure, or
+# the card at the bottom of Settings → Models); that writes your profile's
+# cordis.patch.yml, which sits above this layer and survives reinstalls.
+- insert:
+    - id: model-fallback
+      name: '@zznobzz/dsh-model-fallback'
+      config:
+        enabled: true
+        mode: any
+        failureThreshold: 1
+        probeIntervalMs: 60000
+        requireNoOutput: true
+        keepReasoningEffort: true
+        # The route whose failures may switch requests over. Leave the provider
+        # empty to guard every route except `fallback`.
+        primary:
+          provider: main-provider
+        # The route that answers in its place. Both fields are required.
+        fallback:
+          provider: fallback-provider
+          model: fallback-model

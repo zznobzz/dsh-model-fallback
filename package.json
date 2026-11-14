@@ -1,0 +1,31 @@
+{
+  "name": "@zznobzz/dsh-model-fallback",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Model failover for DeepSeek Harness: repeats a failed primary model request on a fallback route, with a selectable trigger mode, failure-code selection, and a switch-over threshold.",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg"],
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.19.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zznobzz/dsh-model-fallback.git"
+  },
+  "bugs": "https://github.com/zznobzz/dsh-model-fallback/issues",
+  "homepage": "https://github.com/zznobzz/dsh-model-fallback#readme",
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "model-failover", "fallback-model", "llm"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": ["@deepseek-ai/dsh-client-locale", "@deepseek-ai/dsh-client-ui-settings", "@deepseek-ai/dsh-client-ui-plugin-manager"]
+    }
+  }
+}

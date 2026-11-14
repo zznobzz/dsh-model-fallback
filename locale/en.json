@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Model failover",
+    "description": "Repeats a failed model request on another model instead of ending the step. Open Plugins and use Configure on the model-fallback row (the same form also sits at the bottom of Settings → Models): choose the trigger — any provider error or only the selected failure codes — how many failures switch the route over, how long the fallback keeps answering before the main route is tried again, and which provider and model take over. The saved session model selection never changes, so the main route returns on its own."
+  }
+}
