@@ -4,6 +4,9 @@
   "type": "module",
   "description": "Model failover for DeepSeek Harness: repeats a failed primary model request on a fallback route, with a selectable trigger mode, failure-code selection, and a switch-over threshold.",
   "license": "MIT",
+  "engines": {
+    "dsh": ">=0.2.1 <0.4.0-0"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
