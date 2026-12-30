@@ -36,17 +36,30 @@ import path from 'node:path';
  *
  * A bundle installed from a directory outside the profile is linked rather than
  * copied, so a bare specifier may not see the profile's own copy. Try the
- * normal resolution first, then the profile and the DSH installation anchors.
+ * normal resolution first, then the profile, DSH installation and executable
+ * anchors; at each anchor prefer `require` (works in every host and against the
+ * asar-packaged install) and fall back to a file-URL dynamic import.
  * Total failure is tolerated: without a schema the Loader hands the row's raw
  * config to `apply`, the defaults below still read correctly, and only the
  * Settings form is unavailable instead of the whole plugin.
  */
 async function loadSchema() {
   const attempts = [() => import('@deepseek-ai/schemastery')];
-  for (const anchor of [process.env.DSH_PROFILE_DIR, process.env.DSH_INSTALL_DIR]) {
+  const exeDir = path.dirname(process.execPath);
+  const anchors = [
+    process.env.DSH_PROFILE_DIR,
+    process.env.DSH_INSTALL_DIR,
+    path.join(exeDir, 'resources', 'app.asar'),
+    path.join(exeDir, 'resources', 'app.asar', 'dsh', 'node_modules', '@deepseek-ai', 'dsh'),
+  ];
+  for (const anchor of anchors) {
     if (!anchor) continue;
     attempts.push(async () => {
       const require = createRequire(path.join(anchor, 'package.json'));
+      try {
+        const required = require('@deepseek-ai/schemastery');
+        if (required !== undefined) return { default: required };
+      } catch {}
       return import(pathToFileURL(require.resolve('@deepseek-ai/schemastery')).href);
     });
   }
@@ -91,7 +104,7 @@ const routeSchema = (modelRequired) => z.object({
   model: modelRequired ? z.string().min(1).required() : z.string().min(1),
 });
 
-export const Config = z.object({
+export const Config = z?.object({
   /** Take over at all. Off leaves every request on its selected route. */
   enabled: z.boolean().default(true).volatile(),
   /** 'any': any provider failure. 'transient': only the selected codes below. */
